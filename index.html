@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fast Earning</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#7216c8,#ed459c);
+ min-height:100vh;display:flex;
+ align-items:center;justify-content:center;
+ padding:16px;
+}
+.card{
+ background:white;width:100%;max-width:380px;
+ padding:25px;border-radius:22px;text-align:center;
+ box-shadow:0 12px 35px rgba(0,0,0,.18);
+}
+.logo{font-size:28px;font-weight:bold;color:#9414ce}
+input{
+ width:100%;padding:14px;margin:10px 0;
+ border:1px solid #ddd;border-radius:10px;
+ font-size:17px;
+}
+button{
+ width:100%;padding:15px;margin-top:12px;
+ background:#9414ce;color:white;border:0;
+ border-radius:10px;font-size:17px;
+}
+#otpArea{display:none}
+#msg{color:#c02669;margin-top:12px;min-height:20px}
+.note{font-size:12px;color:#777;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="logo">💜 FAST EARNING</div>
+ <p>Earn • Complete Tasks • Get Rewards</p>
+
+ <div id="loginArea">
+  <h3>Login / Register</h3>
+  <input id="mobile" type="tel" maxlength="10" inputmode="numeric"
+   placeholder="मोबाइल नंबर">
+  <button onclick="sendOTP()">Send OTP</button>
+ </div>
+
+ <div id="otpArea">
+  <h3>Verify OTP</h3>
+  <input id="otp" type="text" maxlength="6" inputmode="numeric"
+   placeholder="6 अंकों का OTP">
+  <button onclick="verifyOTP()">Verify & Continue</button>
+ </div>
+
+ <div id="msg"></div>
+ <div class="note">यह परीक्षण लॉगिन है। OTP 840044 है; SMS नहीं भेजा जाता।</div>
+</div>
+
+<script>
+function sendOTP(){
+ const m=document.getElementById("mobile").value.trim();
+ const msg=document.getElementById("msg");
+ if(!/^[0-9]{10}$/.test(m)){
+  msg.innerText="सही 10 अंकों का मोबाइल नंबर डालें";
+  return;
+ }
+ document.getElementById("loginArea").style.display="none";
+ document.getElementById("otpArea").style.display="block";
+ msg.innerText="आपका OTP: 840044";
+}
+function verifyOTP(){
+ const o=document.getElementById("otp").value.trim();
+ const msg=document.getElementById("msg");
+ if(o!=="840044"){
+  msg.innerText="गलत OTP";
+  return;
+ }
+ msg.innerText="Login सफल";
+ if(window.AppInventor && window.AppInventor.setWebViewString){
+  window.AppInventor.setWebViewString("LOGIN_SUCCESS");
+ }else{
+  msg.innerText="Login सफल। MIT App Inventor WebViewer कनेक्शन नहीं मिला।";
+ }
+}
+</script>
+</body>
+</html>
